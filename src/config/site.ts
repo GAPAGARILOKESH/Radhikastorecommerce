@@ -12,9 +12,10 @@ export const siteConfig = {
   phone: "+1 (555) 019-2834",
   offices: {
     uae: {
-      city: "Dubai & Abu Dhabi",
+      city: "Ras Al Khaimah, UAE",
       label: "UAE Distribution Hub",
-      address: "Suite 420, Deira Trade Plaza, Dubai, UAE (Sample Address)",
+      address:
+        "CWIP2443, Compass building - Al Hulaila, Al Hulaila Industrial Zone-FZ, Ras Al Khaimah, United Arab Emirates",
       hours: "Mon – Fri, 9:00 AM – 6:00 PM GST",
     },
     india: {
