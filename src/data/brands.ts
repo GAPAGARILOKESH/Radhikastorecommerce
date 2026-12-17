@@ -67,6 +67,8 @@ export const brandsData: Brand[] = [
     cardImage: "/images/gold-chain.jpg",
     gallery: [
       "/images/gold-chain.jpg",
+      "/images/gold-rope-chain.jpg",
+      "/images/gold-temple-chain.jpg",
     ],
     highlights: [
       "Authentic 1 gram gold micro-plated finish (Sample)",
@@ -113,6 +115,8 @@ export const brandsData: Brand[] = [
     cardImage: "/images/kajura-dates.jpg",
     gallery: [
       "/images/kajura-dates.jpg",
+      "/images/kajura-stuffed.jpg",
+      "/images/kajura-khalas.jpg",
     ],
     highlights: [
       "Single-origin UAE Medjool & Khalas dates (Sample)",
@@ -159,6 +163,8 @@ export const brandsData: Brand[] = [
     cardImage: "/images/uae-perfumes.jpg",
     gallery: [
       "/images/uae-perfumes.jpg",
+      "/images/perfumes-oud-single.jpg",
+      "/images/perfumes-attar.jpg",
     ],
     highlights: [
       "Authentic Emirati oud, amber & musk blends (Sample)",

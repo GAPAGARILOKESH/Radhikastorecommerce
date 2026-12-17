@@ -3,30 +3,26 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
+  ArrowRight,
   Check,
-  ShoppingBag,
+  MessageCircle,
+  Plus,
   ShieldCheck,
   Sparkles,
-  Zap,
-  Truck,
 } from "lucide-react";
 import { Product } from "@/types";
+import { buildWhatsAppUrl } from "@/config/site";
 import { useEnquiry } from "@/context/EnquiryContext";
 
 export function ProductDetailClient({ product }: { product: Product }) {
-  const router = useRouter();
   const [selectedImage, setSelectedImage] = useState(0);
   const { addItem, items } = useEnquiry();
   const inBag = items.some((i) => i.product.id === product.id);
 
-  const handleBuyNow = () => {
-    if (!inBag) {
-      addItem(product, false);
-    }
-    router.push("/checkout");
-  };
+  const whatsappHref = buildWhatsAppUrl(
+    `Hello RadhikaStarCommerce, I would like to enquire about "${product.name}" (${product.brandName} • ${product.directionLabel}).`
+  );
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -87,28 +83,20 @@ export function ProductDetailClient({ product }: { product: Product }) {
           <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-emerald-deep leading-tight">
             {product.name}
           </h1>
-        </div>
-
-        <div className="flex flex-wrap items-baseline gap-4 pb-4 border-b border-charcoal/10">
-          <span className="font-serif text-3xl font-semibold text-emerald-deep">
-            {product.samplePriceDisplay.replace("Sample Est. ", "")}
-          </span>
-          <span className="text-sm text-charcoal/60">{product.unit}</span>
-          <span className="ml-auto inline-flex items-center gap-1.5 text-xs font-medium text-emerald-deep bg-linen px-3 py-1 rounded-full">
-            <Truck className="w-3.5 h-3.5 text-gold-dark" />
-            <span>Free Express Delivery</span>
-          </span>
+          <p className="text-sm text-charcoal/60 pt-1">
+            {product.unit} &bull; {product.origin}
+          </p>
         </div>
 
         <p className="text-base text-charcoal/80 leading-relaxed">
           {product.description}
         </p>
 
-        {/* Specs */}
+        {/* Specs / Details */}
         <div className="rounded-2xl bg-white border border-charcoal/10 p-5 space-y-3">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Product Specifications</span>
+            <span>Product Details</span>
           </p>
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             {product.specs.map((spec) => (
@@ -130,37 +118,48 @@ export function ProductDetailClient({ product }: { product: Product }) {
             <button
               type="button"
               onClick={() => addItem(product, true)}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-emerald-deep text-cream text-xs font-semibold uppercase tracking-wider hover:bg-emerald-rich transition-colors btn-luxury cursor-pointer"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-emerald-deep text-cream text-xs font-semibold uppercase tracking-wider hover:bg-emerald-rich transition-colors btn-luxury cursor-pointer"
             >
               {inBag ? (
                 <>
                   <Check className="w-4 h-4 text-gold-light" />
-                  <span>Added to Bag</span>
+                  <span>Added to Enquiry</span>
                 </>
               ) : (
                 <>
-                  <ShoppingBag className="w-4 h-4 text-gold-light" />
-                  <span>Add to Bag</span>
+                  <Plus className="w-4 h-4 text-gold-light" />
+                  <span>Add to Enquiry</span>
                 </>
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={handleBuyNow}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-gold text-emerald-deep text-xs font-semibold uppercase tracking-wider hover:bg-gold-light transition-colors btn-luxury cursor-pointer"
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gold text-emerald-deep text-xs font-semibold uppercase tracking-wider hover:bg-gold-light transition-colors btn-luxury"
             >
-              <Zap className="w-4 h-4" />
-              <span>Buy Now</span>
-            </button>
+              <MessageCircle className="w-4 h-4" />
+              <span>WhatsApp Enquiry</span>
+            </a>
           </div>
+
+          <Link
+            href={`/contact?direction=${product.direction}&brand=${encodeURIComponent(
+              product.brandName
+            )}&product=${encodeURIComponent(product.name)}`}
+            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-emerald-deep/25 text-emerald-deep text-xs font-semibold uppercase tracking-wider hover:bg-linen transition-colors"
+          >
+            <span>Enquire via Contact Form</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
 
         <div className="flex items-start gap-2.5 text-xs text-charcoal/60 pt-2">
           <ShieldCheck className="w-4 h-4 text-gold-dark shrink-0 mt-0.5" />
           <p>
-            100% authentic cross-border sourcing with tracked India ⇄ UAE
-            express fulfillment and secure checkout.
+            Contact our India ⇄ UAE trade desk for availability, specifications,
+            and wholesale or retail enquiry details.
           </p>
         </div>
       </div>

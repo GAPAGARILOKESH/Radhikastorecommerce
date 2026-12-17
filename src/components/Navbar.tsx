@@ -296,10 +296,10 @@ export function Navbar() {
             </button>
 
             <Link
-              href={totalCount > 0 ? "/checkout" : "/products"}
+              href="/contact"
               className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold text-emerald-deep text-xs font-semibold uppercase tracking-wider hover:bg-gold-light transition-colors btn-luxury shadow-sm"
             >
-              <span>{totalCount > 0 ? "Checkout" : "Shop Now"}</span>
+              <span>Enquire</span>
               <Plane className="w-3.5 h-3.5" />
             </Link>
 
@@ -381,10 +381,10 @@ export function Navbar() {
 
             <div className="mt-auto pt-6 border-t border-gold/20">
               <Link
-                href="/checkout"
+                href="/contact"
                 className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full bg-gold text-emerald-deep font-semibold text-sm uppercase tracking-wider"
               >
-                View Bag &amp; Checkout
+                Start Trade Enquiry
               </Link>
             </div>
           </motion.div>

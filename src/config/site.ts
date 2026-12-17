@@ -6,22 +6,23 @@ export const siteConfig = {
     "Discover exceptional products travelling between India and the UAE, curated for quality, authenticity, and convenience.",
   url: "https://radhikastarcommerce.com",
   whatsappNumber:
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "15550192834", // Configurable WhatsApp number (digits only)
-  whatsappDisplay: "+1 (555) 019-2834",
-  email: "concierge@radhikastarcommerce.com",
-  phone: "+1 (555) 019-2834",
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "971541393336", // Configurable WhatsApp number (digits only)
+  whatsappDisplay: "+971 54 139 3336",
+  email: "nagularadhika99@gmail.com",
+  phone: "+971 54 139 3336",
   offices: {
     uae: {
-      city: "Ras Al Khaimah, UAE",
+      city: "Ajman, UAE",
       label: "UAE Distribution Hub",
       address:
-        "CWIP2443, Compass building - Al Hulaila, Al Hulaila Industrial Zone-FZ, Ras Al Khaimah, United Arab Emirates",
+        "B Block, Flat 1702, City Tower, Ajman, United Arab Emirates",
       hours: "Mon – Fri, 9:00 AM – 6:00 PM GST",
     },
     india: {
-      city: "Mumbai & Kochi",
+      city: "Ravulapalem, Andhra Pradesh",
       label: "India Export & Sourcing Office",
-      address: "Level 8, Ballard Estate Commerce House, Mumbai 400001 (Sample Address)",
+      address:
+        "Sri Srinwasa Heights, 3rd Floor, F.No. 301, Kasamma Nagar, Ravulapalem, Dr. B.R. Ambedkar Konaseema, PIN: 533238, Andhra Pradesh, India",
       hours: "Mon – Sat, 9:30 AM – 6:30 PM IST",
     },
   },

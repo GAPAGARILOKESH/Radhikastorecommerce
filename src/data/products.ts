@@ -138,7 +138,7 @@ export const productsData: Product[] = [
     numericSamplePrice: 185,
     unit: "24-inch Chain (Sample)",
     origin: "Mumbai, India (Sample)",
-    images: ["/images/gold-chain.jpg"],
+    images: ["/images/gold-rope-chain.jpg"],
     specs: [
       { label: "Origin", value: "Mumbai, India (Sample)" },
       { label: "Finish", value: "1GM Gold Micro-Plated (Sample)" },
@@ -167,7 +167,7 @@ export const productsData: Product[] = [
     numericSamplePrice: 220,
     unit: "20-inch Chain (Sample)",
     origin: "Coimbatore, India (Sample)",
-    images: ["/images/gold-chain.jpg"],
+    images: ["/images/gold-temple-chain.jpg"],
     specs: [
       { label: "Origin", value: "India (Sample)" },
       { label: "Style", value: "Temple Filigree Link (Sample)" },
@@ -227,7 +227,7 @@ export const productsData: Product[] = [
     numericSamplePrice: 2650,
     unit: "750g Brass Box (Sample)",
     origin: "Liwa Oasis, UAE (Sample)",
-    images: ["/images/kajura-dates.jpg"],
+    images: ["/images/kajura-stuffed.jpg"],
     specs: [
       { label: "Origin", value: "UAE (Sample)" },
       { label: "Filling", value: "Roasted Almond & Saffron (Sample)" },
@@ -256,7 +256,7 @@ export const productsData: Product[] = [
     numericSamplePrice: 1950,
     unit: "500g Gift Box (Sample)",
     origin: "UAE (Sample)",
-    images: ["/images/kajura-dates.jpg"],
+    images: ["/images/kajura-khalas.jpg"],
     specs: [
       { label: "Origin", value: "UAE (Sample)" },
       { label: "Variety", value: "Khalas Dates (Sample)" },
@@ -287,7 +287,7 @@ export const productsData: Product[] = [
     numericSamplePrice: 7800,
     unit: "100ml Crystal Flacon (Sample)",
     origin: "Dubai, UAE (Sample)",
-    images: ["/images/uae-perfumes.jpg"],
+    images: ["/images/perfumes-oud-single.jpg"],
     specs: [
       { label: "Origin", value: "Dubai, UAE (Sample)" },
       { label: "Concentration", value: "Extrait de Parfum (Sample)" },
@@ -316,7 +316,7 @@ export const productsData: Product[] = [
     numericSamplePrice: 4900,
     unit: "24ml Crystal Attar (Sample)",
     origin: "Dubai, UAE (Sample)",
-    images: ["/images/uae-perfumes.jpg"],
+    images: ["/images/perfumes-attar.jpg"],
     specs: [
       { label: "Origin", value: "Dubai, UAE (Sample)" },
       { label: "Type", value: "Alcohol-Free Attar Oil (Sample)" },

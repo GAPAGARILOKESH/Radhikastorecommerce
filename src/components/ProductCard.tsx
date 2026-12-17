@@ -3,22 +3,18 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { ArrowUpRight, ShoppingBag, Check, Zap } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Plus, Check } from "lucide-react";
 import { Product } from "@/types";
+import { buildWhatsAppUrl } from "@/config/site";
 import { useEnquiry } from "@/context/EnquiryContext";
 
 export function ProductCard({ product }: { product: Product }) {
-  const router = useRouter();
   const { addItem, items } = useEnquiry();
   const inBag = items.some((i) => i.product.id === product.id);
 
-  const handleBuyNow = () => {
-    if (!inBag) {
-      addItem(product, false);
-    }
-    router.push("/checkout");
-  };
+  const whatsappHref = buildWhatsAppUrl(
+    `Hello RadhikaStarCommerce, I am interested in "${product.name}" (${product.brandName} • ${product.directionLabel}). Could you share details and availability?`
+  );
 
   return (
     <article className="group bg-white rounded-2xl overflow-hidden border border-charcoal/8 shadow-[0_8px_30px_rgba(14,42,34,0.05)] hover:shadow-[0_20px_50px_rgba(14,42,34,0.12)] transition-all duration-500 flex flex-col">
@@ -65,11 +61,9 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
 
         <div className="pt-3 border-t border-charcoal/8 space-y-3">
-          <div className="flex items-baseline justify-between">
-            <span className="text-sm font-semibold text-emerald-deep">
-              {product.samplePriceDisplay.replace("Sample Est. ", "")}
-            </span>
-            <span className="text-[11px] text-charcoal/50">{product.unit}</span>
+          <div className="flex items-center justify-between text-[11px] text-charcoal/55">
+            <span>{product.unit}</span>
+            <span>{product.origin}</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -85,33 +79,35 @@ export function ProductCard({ product }: { product: Product }) {
               {inBag ? (
                 <>
                   <Check className="w-3.5 h-3.5 text-gold-dark" />
-                  <span>Added to Bag</span>
+                  <span>In Enquiry</span>
                 </>
               ) : (
                 <>
-                  <ShoppingBag className="w-3.5 h-3.5 text-gold-light" />
-                  <span>Add to Bag</span>
+                  <Plus className="w-3.5 h-3.5 text-gold-light" />
+                  <span>Enquire</span>
                 </>
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={handleBuyNow}
-              title="Buy Now"
-              className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-full bg-gold text-emerald-deep hover:bg-gold-light text-[11px] font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`WhatsApp enquiry for ${product.name}`}
+              title="WhatsApp Enquiry"
+              className="p-2 rounded-full border border-gold/40 text-emerald-deep hover:bg-gold/15 transition-colors"
             >
-              <Zap className="w-3 h-3" />
-              <span>Buy</span>
-            </button>
+              <MessageCircle className="w-4 h-4 text-gold-dark" />
+            </a>
 
             <Link
               href={`/products/${product.slug}`}
-              aria-label={`View ${product.name}`}
-              title="View Details"
-              className="p-2 rounded-full border border-charcoal/12 text-charcoal/70 hover:text-emerald-deep hover:border-emerald-deep/30 transition-colors"
+              aria-label={`View details for ${product.name}`}
+              title="Details"
+              className="inline-flex items-center gap-1 py-2 px-3 rounded-full border border-charcoal/12 text-charcoal/80 hover:text-emerald-deep hover:border-emerald-deep/30 text-[11px] font-semibold uppercase tracking-wider transition-colors"
             >
-              <ArrowUpRight className="w-4 h-4" />
+              <span>Details</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>

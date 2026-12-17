@@ -4,9 +4,9 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, Trash2, Plus, Minus, ArrowRight, ShoppingBag, ShieldCheck } from "lucide-react";
+import { X, Trash2, Plus, Minus, MessageCircle, ArrowRight, ShoppingBag } from "lucide-react";
 import { useEnquiry } from "@/context/EnquiryContext";
-import { computeBagTotals, formatProductPrice } from "@/lib/pricing";
+import { buildWhatsAppUrl } from "@/config/site";
 
 export function EnquiryDrawer() {
   const {
@@ -16,10 +16,18 @@ export function EnquiryDrawer() {
     removeItem,
     updateQuantity,
     clearItems,
-    totalCount,
   } = useEnquiry();
 
-  const { formattedTotal } = computeBagTotals(items);
+  const whatsappSummary = items
+    .map(
+      (item) =>
+        `• ${item.product.name} (${item.product.brandName}, ${item.product.directionLabel}) x ${item.quantity}`
+    )
+    .join("\n");
+
+  const whatsappHref = buildWhatsAppUrl(
+    `Hello RadhikaStarCommerce, I would like to enquire about the following items:\n${whatsappSummary}`
+  );
 
   return (
     <AnimatePresence>
@@ -38,24 +46,24 @@ export function EnquiryDrawer() {
             exit={{ x: "100%" }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-md bg-cream border-l border-charcoal/10 shadow-2xl flex flex-col"
-            aria-label="Shopping Bag"
+            aria-label="Enquiry Selection"
           >
             <div className="px-6 py-5 bg-white border-b border-charcoal/10 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <ShoppingBag className="w-5 h-5 text-emerald-deep" />
                 <div>
                   <h2 className="font-serif text-xl font-semibold text-emerald-deep">
-                    Shopping Bag ({totalCount})
+                    Enquiry Selection
                   </h2>
                   <p className="text-[11px] text-charcoal/60">
-                    Review your items and proceed to checkout
+                    Curate items for a unified trade or product enquiry
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsDrawerOpen(false)}
-                aria-label="Close shopping bag"
+                aria-label="Close enquiry drawer"
                 className="p-2 rounded-full hover:bg-linen text-charcoal/70 cursor-pointer"
               >
                 <X className="w-5 h-5" />
@@ -69,17 +77,17 @@ export function EnquiryDrawer() {
                     <ShoppingBag className="w-6 h-6" />
                   </div>
                   <p className="font-serif text-xl text-emerald-deep mb-2">
-                    Your bag is empty
+                    Your enquiry selection is empty
                   </p>
                   <p className="text-sm text-charcoal/65 mb-6">
-                    Browse our India → UAE and UAE → India products to add items to your bag.
+                    Browse our India → UAE and UAE → India brands to add products for an enquiry.
                   </p>
                   <Link
                     href="/products"
                     onClick={() => setIsDrawerOpen(false)}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-deep text-cream text-xs font-semibold uppercase tracking-wider hover:bg-emerald-rich transition-colors"
                   >
-                    Shop Products <ArrowRight className="w-3.5 h-3.5" />
+                    Explore Catalog <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               ) : (
@@ -108,8 +116,8 @@ export function EnquiryDrawer() {
                       >
                         {product.name}
                       </Link>
-                      <p className="text-xs font-semibold text-emerald-deep mt-0.5">
-                        {formatProductPrice(product.samplePriceDisplay)}
+                      <p className="text-xs text-charcoal/60 mt-0.5">
+                        {product.unit}
                       </p>
 
                       <div className="mt-2.5 flex items-center justify-between">
@@ -151,38 +159,33 @@ export function EnquiryDrawer() {
             </div>
 
             {items.length > 0 && (
-              <div className="p-6 bg-white border-t border-charcoal/10 space-y-4">
-                <div className="space-y-1.5 text-sm">
-                  <div className="flex items-center justify-between text-charcoal/70">
-                    <span>Shipping</span>
-                    <span className="text-emerald-deep font-medium">Free Express</span>
-                  </div>
-                  <div className="flex items-center justify-between font-semibold text-base text-emerald-deep pt-1 border-t border-charcoal/8">
-                    <span>Subtotal</span>
-                    <span>{formattedTotal}</span>
-                  </div>
-                </div>
-
-                <Link
-                  href="/checkout"
-                  onClick={() => setIsDrawerOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full bg-gold text-emerald-deep text-xs font-semibold uppercase tracking-wider hover:bg-gold-light transition-colors btn-luxury shadow-sm"
+              <div className="p-6 bg-white border-t border-charcoal/10 space-y-3">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-emerald-deep text-cream text-xs font-semibold uppercase tracking-wider hover:bg-emerald-rich transition-colors btn-luxury"
                 >
-                  <span>Proceed to Buy</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] text-charcoal/60">
-                    <ShieldCheck className="w-3.5 h-3.5 text-gold-dark" />
-                    Secure Checkout
-                  </span>
+                  <MessageCircle className="w-4 h-4 text-gold-light" />
+                  <span>Enquire via WhatsApp</span>
+                </a>
+                <div className="flex gap-2">
+                  <Link
+                    href={`/contact?product=${encodeURIComponent(
+                      items.map((i) => `${i.product.name} (x${i.quantity})`).join(", ")
+                    )}`}
+                    onClick={() => setIsDrawerOpen(false)}
+                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-full border border-emerald-deep/25 text-emerald-deep text-xs font-semibold uppercase tracking-wider hover:bg-linen transition-colors"
+                  >
+                    <span>Email Form</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                   <button
                     type="button"
                     onClick={clearItems}
-                    className="px-3 py-1.5 rounded-full border border-charcoal/15 text-charcoal/65 text-xs font-medium hover:bg-linen transition-colors cursor-pointer"
+                    className="px-4 py-2.5 rounded-full border border-charcoal/15 text-charcoal/65 text-xs font-medium hover:bg-linen transition-colors cursor-pointer"
                   >
-                    Clear Bag
+                    Clear
                   </button>
                 </div>
               </div>

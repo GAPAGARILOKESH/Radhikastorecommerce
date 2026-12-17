@@ -112,10 +112,12 @@ export default async function BrandDetailPage({
 
             <Reveal delay={0.15} className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
               <Link
-                href={`/products?brand=${brand.slug}`}
+                href={`/contact?direction=${brand.direction}&brand=${encodeURIComponent(
+                  brand.name
+                )}`}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gold text-emerald-deep text-xs font-semibold uppercase tracking-wider hover:bg-gold-light transition-colors btn-luxury"
               >
-                <span>Shop {brand.name}</span>
+                <span>Enquire Now</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a

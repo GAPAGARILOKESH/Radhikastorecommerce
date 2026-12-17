@@ -7,7 +7,7 @@ import { productsData } from "@/data/products";
 import { brandsData } from "@/data/brands";
 import { ProductCard } from "@/components/ProductCard";
 
-type SortOption = "featured" | "name-asc" | "price-asc" | "price-desc";
+type SortOption = "featured" | "name-asc";
 
 export function ProductsCatalogClient() {
   const searchParams = useSearchParams();
@@ -55,12 +55,6 @@ export function ProductsCatalogClient() {
       }
       if (sort === "name-asc") {
         return a.name.localeCompare(b.name);
-      }
-      if (sort === "price-asc") {
-        return (a.numericSamplePrice ?? 999999) - (b.numericSamplePrice ?? 999999);
-      }
-      if (sort === "price-desc") {
-        return (b.numericSamplePrice ?? -1) - (a.numericSamplePrice ?? -1);
       }
       return 0;
     });
@@ -141,8 +135,6 @@ export function ProductsCatalogClient() {
             >
               <option value="featured">Sort: Featured</option>
               <option value="name-asc">Sort: Name (A–Z)</option>
-              <option value="price-asc">Sample Est.: Low to High</option>
-              <option value="price-desc">Sample Est.: High to Low</option>
             </select>
           </div>
         </div>
@@ -189,7 +181,7 @@ export function ProductsCatalogClient() {
           Showing <strong>{filtered.length}</strong> sample{" "}
           {filtered.length === 1 ? "product" : "products"}
         </span>
-        <span>All listings are sample placeholders until verified catalog pricing is set.</span>
+        <span>Select items to enquire or view product details.</span>
       </div>
 
       {/* Grid */}
@@ -199,7 +191,7 @@ export function ProductsCatalogClient() {
             No products match your selection
           </p>
           <p className="text-sm text-charcoal/65 mb-6">
-            Try clearing one or more filters to explore our full India ⇄ USA catalog.
+            Try clearing one or more filters to explore our full India ⇄ UAE catalog.
           </p>
           <button
             type="button"

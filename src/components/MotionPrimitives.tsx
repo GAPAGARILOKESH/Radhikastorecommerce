@@ -223,9 +223,9 @@ export function RouteCorridorSvg({ className = "" }: { className?: string }) {
         <circle cx="540" cy="85" r="5" fill="#DFC07C" />
       </svg>
       <div className="flex justify-between items-center px-4 -mt-3 text-[11px] tracking-[0.22em] uppercase text-gold-light/90 font-medium">
-        <span>IN • Mumbai / Kochi</span>
+        <span>IN • Ravulapalem, AP</span>
         <span className="text-cream/60 hidden sm:inline">Bi-Directional Corridor</span>
-        <span>UAE • Ras Al Khaimah</span>
+        <span>UAE • Ajman</span>
       </div>
     </div>
   );
